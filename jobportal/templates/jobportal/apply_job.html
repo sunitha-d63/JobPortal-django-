@@ -1,0 +1,20 @@
+{% extends 'jobportal/base.html' %}
+{% block title %}Apply for Job{% endblock %}
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">Apply for: {{ job.title }}</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="mb-3">
+            {{ form.resume.label_tag }}
+            {{ form.resume }}
+            {% for error in form.resume.errors %}
+                <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+            <div class="form-text">Upload PDF only, max 2MB.</div>
+        </div>
+        <button type="submit" class="btn btn-success">Submit Application</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'jobportal/base.html' %}
+{% block title %}My Applications{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2>My Job Applications</h2>
+
+    {% if applications %}
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Applied On</th>
+                <th>Shortlisted</th>
+                <th>Interview Date</th>
+                <th>Resume</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td>{{ app.job.title }}</td>
+                <td>{{ app.job.employer.username }}</td>
+                <td>{{ app.applied_at|date:"M d, Y H:i" }}</td>
+                <td>{{ app.is_shortlisted|yesno:"Yes,No" }}</td>
+                <td>
+                    {% if app.interview_date %}
+                        {{ app.interview_date|date:"M d, Y H:i" }}
+                    {% else %}
+                        Not Scheduled
+                    {% endif %}
+                </td>
+                <td>
+                    {% if app.resume %}
+                        <a href="{{ app.resume.url }}" target="_blank">View</a>
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>You have not applied to any jobs yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

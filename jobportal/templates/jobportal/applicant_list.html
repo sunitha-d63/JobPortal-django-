@@ -1,0 +1,39 @@
+{% extends 'jobportal/base.html' %}
+{% block title %}Applicants{% endblock %}
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">Applicants for: {{ job.title }}</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Applicant</th>
+                <th>Resume</th>
+                <th>Applied At</th>
+                <th>Shortlisted</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for applicant in applicants %}
+            <tr>
+                <td>{{ applicant.user.username }}</td>
+                <td>
+                    <a href="{{ applicant.resume.url }}" target="_blank">Download</a>
+                </td>
+                <td>{{ applicant.applied_at|date:"d M Y H:i" }}</td>
+                <td>{% if applicant.shortlisted %}✅{% else %}❌{% endif %}</td>
+                <td>
+                    {% if not applicant.shortlisted %}
+                    <a href="{% url 'shortlist_applicant' applicant.id %}" class="btn btn-sm btn-success">Shortlist</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No applicants yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

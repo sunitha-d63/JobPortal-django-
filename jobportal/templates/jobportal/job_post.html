@@ -1,0 +1,21 @@
+{% extends 'jobportal/base.html' %}
+{% block title %}Post Job{% endblock %}
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">Post a Job</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+            <div class="mb-3">
+                {{ field.label_tag }}
+                {{ field }}
+                {% for error in field.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Post Job</button>
+    </form>
+</div>
+{% endblock %}
